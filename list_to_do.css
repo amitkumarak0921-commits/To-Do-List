@@ -1,0 +1,226 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #0f0f1a;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.container{
+    background-color: #1a1a2e;
+    border: 1px solid #2e2e50;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 480px;
+}
+
+h1{
+    font-size: 1.8rem;
+    color: #7c7fff;
+    margin-bottom: 4px;
+}
+
+.subtitle{
+    font-size: 0.8rem;
+    color: #666699;
+    margin-bottom: 20px;
+}
+
+.progress-text {
+    font-size: 0.78rem;
+    color: #666699;
+    margin-bottom: 6px;
+}
+
+.progress-bar-bg{
+    background-color: #2e2e50;
+    border-radius: 99px;
+    height: 4px;
+    margin-bottom: 20px;
+}
+
+.progress-bar-fill{
+    background-color: #7c7fff;
+    height: 4px;
+    margin-bottom: 20px;
+    height: 4px;
+    margin-bottom: 20px;
+    width: 0%; /*width change via js*/
+}
+
+.input-row{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+input[type = "text"]
+{
+    flex: 1;
+    background-color: #12122a;
+    border: 1px solid #2e2e50;
+    border-radius: 8px;
+    padding: 10px 14px; 
+    color: #eeeeee;
+    font-size: 0.88rem;
+    outline: none;
+}
+
+input[type = "text"]:focus{
+    border-color: #7c7fff;
+}
+
+select{
+    background-color: #12122a;
+    border: 1px solid #2e2e50;
+    border-radius: 8px;
+    padding: 10px 8px;
+    color: #aaaacc;
+    font-size: 0.82rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.add-btn {
+    background-color: #7c7fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn:hover{
+    background-color: #5b5ecc;
+}   
+
+.error {
+    color: #f87171;
+    font-size: 0.78rem;
+    height: 18px;        /* always takes up space so layout doesn't jump */
+    margin-bottom: 12px;
+}
+
+.filters{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-btn{
+    background-color: transparent;
+    border: 1px solid #2e2e50;
+    border-radius: 99px;
+    padding: 4px 14px;
+    color: #666699;
+    font-size: 0.76rem;
+    cursor: pointer; 
+}
+
+.filter-btn.active{
+    background-color: #7c7fff;
+    border-color: #7c7fff;
+    color: white;
+}
+
+.filter-btn:hover{
+    border-color:#7c7fff;
+    color: #7c7fff;
+}
+
+/*empty mesaage */
+.empty-msg{
+    text-align: center;
+    color: #444466;
+    font-size: 0.85rem;
+    padding: 30px 0;
+    display: none; /*show with js*/
+}
+
+
+.task-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #12122a;
+    border: 1px solid #2e2e50;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+}
+.dot-high   { background-color: #f87171; }
+.dot-medium { background-color: #fbbf24; }
+.dot-low    { background-color: #4ade80; }
+.task-text{ 
+    flex: 1;
+    font-size: 0.87rem;
+    word-break: break-word;
+}
+
+.task-text.done{
+    text-decoration: line-through;
+    color: #444466;
+}
+
+.btn-done, .btn-pin, .btn-delete {
+  border: 1px solid #2e2e50;
+  border-radius: 6px;
+  background: transparent;
+  color: #666699;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-done:hover   { border-color: #4ade80; color: #4ade80; }
+.btn-pin:hover { border-color: #7c7fff; color: #7c7fff; }
+.btn-delete:hover { border-color: #f87171; color: #f87171; }
+
+/* when task is pinned, highlight it */
+.task-item.pinned {
+  border-color: rgba(124, 127, 255, 0.35);
+  background-color: rgba(124, 127, 255, 0.06);
+}
+/*footer*/
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #2e2e50;
+}
+
+.footer-text{
+    font-size: 0.76rem;
+    color: #555577;;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: #555577;
+    font-size: 0.76rem;
+    cursor: pointer;
+}
+.clear-btn:hover {
+    color: #f87171;
+}

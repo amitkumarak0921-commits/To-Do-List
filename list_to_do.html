@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO_DO-LIST</title>
+    <link rel="stylesheet" href="LIST_TO_DO.CSS">
+</head>
+<body>
+    <div class = "container">
+        <h1>📋 TASK</h1>
+        <p class = "subtitle">Stay focused. Get it done.</p>
+        <!--progress bar-->
+        <p class = "progress-text"  id = "progessText">0/0 done</p>
+        <div class = "progress-bar-bg">
+            <div class = "progress-bar-fill" id = "progressFill"></div>
+        </div>
+
+        <!--INPUT-->
+        <div class = "input-row">
+            <input type="text" name="Enter the Text" id="taskInput"   placeholder="Whats needs to be done">
+            <select id="prioritySelect">
+                <option value="medium">🟡MEDIUM</option>
+                <option value="high">🔴HIGH</option>
+                <option value="low">🟢LOW</option>
+            </select>
+            <button class = "add-btn" id = "addButton">ADD</button>
+        </div>
+        <p class="error" id="errorMsg"></p>
+        <div class = "filters">
+            <button class = "filter-btn active" onclick = "setFilter('all', event)">All</button>
+            <button class = "filter-btn" onclick = "setFilter('active', event)">Active</button>
+            <button class = "filter-btn" onclick = "setFilter('done', event)">Done</button>
+            <button class = "filter-btn" onclick = "setFilter('pinned', event)">Pinned</button>
+        </div>
+
+        <!--Empty Box meassage-->
+        <p class = "empty-msg" id = "emptyMsg">Nothing here. Add a Task above</p>
+        <!--task list-->
+        <div id = "taskList"></div>
+
+        <!--Foooter-->
+        <footer class = "footer">
+            <span class = "footer-text" id = "footerText">0 task remaining</span>
+            <button class = "clear-btn" onclick = "clearDone()">Clear completed</button>
+        </footer>
+    </div>
+
+    <script src = "to_do.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="TO_DO.css">
+    <title>TO_DO LIST</title>
+</head>
+<body>
+    <div id = "task_Container">
+        <div id = "task_logo">
+            <h1>TASK 📝</h1>
+        </div>
+        <div id = "input_field">
+            <input type="text"
+            placeholder="Enter Task 📋">
+            <button class = "btn">ADD</button>
+        </div>
+        <div id = "input_tasks">
+            <ul class = "list">
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let input = document.querySelector("#input_field input");
+        let addButton = document.querySelector(".btn");
+        //getting the value of input field
+        addButton.addEventListener("click", () => {
+            if(input.value.trim() == "")
+            {
+                alert("Enter Task")
+                return;
+            }
+            makeList(input.value);
+            saveTask(input.value);
+            input.value = "";
+        })
+
+        const makeList = (taskText, completed = false) => {
+        let ul = document.querySelector(".list");
+        let li = document.createElement("li")
+
+        const checkButton = document.createElement("button")
+        checkButton.classList.add("check");
+
+        let para = document.createElement("p")
+        para.classList.add("para");
+        para.innerText = taskText;
+
+        let keepButton = document.createElement("button")
+        keepButton.classList.add("keep");
+        keepButton.innerText = "Keep";
+
+        let deleteButton = document.createElement("button")
+        deleteButton.classList.add("delete");
+        deleteButton.innerText = "Delete";
+        
+        if (completed)
+        {
+            para.classList.add("done");
+            checkButton.innerText = "✔️";
+        }
+        else
+        {
+            checkButton.innerText = "⬜";
+        }
+
+        checkButton.addEventListener("click", () => {
+            para.classList.toggle("done");
+
+            const isDone = para.classList.contains("done");
+            checkButton.innerText = isDone ? "✔️" : "⬜";
+            updateTask(taskText, para.classList.contains("done"));
+        });
+       
+
+        deleteButton.addEventListener("click", () => {
+            li.remove();
+            deleteTask(taskText);
+        })
+        li.appendChild(checkButton);
+        li.appendChild(para);
+        li.appendChild(keepButton);
+        li.appendChild(deleteButton);
+        ul.appendChild(li);
+        }
+        
+
+        const saveTask = (task) => {
+            let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+            tasks.push({
+                text: task,
+                completed: false
+            });
+
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+
+        window.addEventListener("DOMContentLoaded", () => {
+            let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+            tasks.forEach(task => {
+            makeList(task.text, task.completed); 
+    });
+});
+    const updateTask = (text, completed) => {
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        tasks = tasks.map(task => {
+            if (task.text === text) {
+                return { ...task, completed: completed };
+            }
+            return task;
+        });
+
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    };
+
+    const deleteTask = (text) => {
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        tasks = tasks.filter(task => task.text !== text);
+
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+        </script>
+</body>
+</html>
