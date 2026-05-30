@@ -249,4 +249,4 @@
         const saveToStorage = () => {
             localStorage.setItem("my-tasks", JSON.stringify(tasks));
         }
-        renderList();
+        renderList();    
